@@ -136,6 +136,13 @@ section {
   background: #e9e5ff;
 }
 
+.capsule-countdown {
+  color: #7772b9;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: bold;
+  margin-top: 20px;
+}
+
 footer {
   padding: 55px 20px;
   background: #dcd9f7;
@@ -298,6 +305,18 @@ Con todo mi amor.
   <h2>100 razones por las que te amo</h2>
 
   <div class="reasons" id="reasons"></div>
+</section>
+
+<section class="secret">
+  <h2>Nuestra cápsula del tiempo ♡</h2>
+
+  <p>Se va a abrir sola en nuestro aniversario: 11 de agosto de 2027.</p>
+  <p class="capsule-countdown" id="capsuleCountdown" role="timer" aria-label="Cuenta regresiva hasta nuestro aniversario"></p>
+
+  <div class="card hidden" id="capsuleLetter" aria-live="polite">
+    <h3>Una carta para nosotros ♡</h3>
+    <p>carta aqui</p>
+  </div>
 </section>
 
 <section class="secret">
@@ -467,6 +486,37 @@ reasons.forEach((reason,index) => {
   item.innerHTML = `<strong>${index+1}.</strong> ${reason} ♡`;
   container.appendChild(item);
 });
+
+const capsuleDate = new Date(2027, 7, 11);
+const capsuleCountdown = document.getElementById("capsuleCountdown");
+const capsuleLetter = document.getElementById("capsuleLetter");
+let capsuleTimer = null;
+
+function updateCapsuleCountdown() {
+  const remaining = capsuleDate.getTime() - Date.now();
+
+  if (remaining <= 0) {
+    capsuleCountdown.textContent = "¡Llegó nuestro aniversario! La cápsula se abrió sola ♡";
+    capsuleLetter.classList.remove("hidden");
+    if (capsuleTimer !== null) {
+      clearInterval(capsuleTimer);
+      capsuleTimer = null;
+    }
+    return;
+  }
+
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  capsuleCountdown.textContent = `Faltan ${days} ${days === 1 ? "día" : "días"}, ${hours} ${hours === 1 ? "hora" : "horas"}, ${minutes} ${minutes === 1 ? "minuto" : "minutos"} y ${seconds} ${seconds === 1 ? "segundo" : "segundos"} ♡`;
+}
+
+updateCapsuleCountdown();
+if (capsuleDate.getTime() > Date.now()) {
+  capsuleTimer = setInterval(updateCapsuleCountdown, 1000);
+}
 
 function showSecret(number) {
   const messages = {
