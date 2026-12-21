@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Angelusho ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #f3f1ff;
+  color: #444365;
+  overflow-x: hidden;
+}
+
+header {
+  min-height: 100vh;
+  background: linear-gradient(145deg,#dce8ff,#e9dcff,#f8edff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  position: relative;
+}
+
+h1 {
+  font-size: clamp(38px,8vw,68px);
+  color: #7772b9;
+  margin: 20px 0;
+}
+
+h2 {
+  color: #7772b9;
+  margin-bottom: 20px;
+  font-size: 29px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+.subtitle {
+  max-width: 550px;
+  color: #77718e;
+}
+
+button {
+  border: none;
+  background: #aaa4df;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 25px;
+  font-size: 15px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #8880c8;
+  transform: scale(1.05);
+}
+
+section {
+  padding: 85px 22px;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,.8);
+  border-radius: 22px;
+  padding: 30px;
+  max-width: 750px;
+  margin: 25px auto;
+  box-shadow: 0 8px 30px #b6b0d333;
+}
+
+.letter {
+  text-align: left;
+  white-space: pre-line;
+}
+
+.timeline {
+  max-width: 650px;
+  margin: auto;
+  text-align: left;
+}
+
+.memory {
+  padding: 20px;
+  margin: 15px 0;
+  background: white;
+  border-left: 4px solid #aaa4df;
+  border-radius: 10px;
+}
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 12px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.reason {
+  background: white;
+  padding: 17px;
+  border-radius: 15px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.secret {
+  background: #e9e5ff;
+}
+
+footer {
+  padding: 55px 20px;
+  background: #dcd9f7;
+  text-align: center;
+}
+
+.stars {
+  position: absolute;
+  color: white;
+  animation: float 4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-20px);}
+}
+
+.hidden {
+  display: none;
+}
+
+#finalMessage {
+  margin-top: 25px;
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span class="stars" style="top:15%;left:15%">✧</span>
+  <span class="stars" style="top:25%;right:15%">♡</span>
+  <span class="stars" style="bottom:20%;left:20%">✦</span>
+
+  <p>14 · 01 · 2027</p>
+  <h1>Feliz cumpleaños, mi amor ♡</h1>
+
+  <p class="subtitle">
+    Para Ángel, mi cielo, mi niño hermoso,
+    mi Angelusho. Hoy este pequeño universo
+    existe solamente para vos.
+  </p>
+
+  <button onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
+    Abrí tu regalo ♡
+  </button>
+</header>
+
+<section id="historia">
+  <h2>Nuestra historia ♡</h2>
+
+  <div class="card">
+    <p>
+      Dos años, tres meses y diez días de una historia
+      que significa muchísimo para mí.
+      Y todavía tengo tantas cosas lindas por vivir
+      a tu lado.
+    </p>
+  </div>
+
+  <div class="timeline">
+    <div class="memory">
+      <h3>♡ Nuestro comienzo</h3>
+      <p>El comienzo de una historia que se volvió tan especial.</p>
+    </div>
+
+    <div class="memory">
+      <h3>♡ Nuestro primer año</h3>
+      <p>Un año de nosotros, de recuerdos, aprendizajes y amor.</p>
+    </div>
+
+    <div class="memory">
+      <h3>♡ Mi cumpleaños de 16</h3>
+      <p>Una salida que siempre voy a guardar en mi corazón.</p>
+    </div>
+
+    <div class="memory">
+      <h3>♡ Hoy</h3>
+      <p>Seguimos escribiendo nuestra historia.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Una carta para mi niño hermoso</h2>
+
+  <div class="card letter">
+Mi amor:
+
+Hoy cumplís 16 años y no sabés lo feliz que me hace poder compartir otro cumpleaños con vos.
+
+Quiero que sepas lo muchísimo que te amo y lo importante que sos para mí.
+
+Amo tu sonrisa, tus ojos, tu personalidad y esa manera tan tuya de ver las cosas. Amo tu positividad, tu forma de enfrentar los problemas y cómo, incluso cuando las cosas se ponen difíciles, seguís adelante sin perder esa esencia tan hermosa que te caracteriza.
+
+Estoy orgullosa de vos. De la persona que sos y de la persona en la que te estás convirtiendo.
+
+Me encanta que seas romántico, gracioso, atrevido, leal y hasta peleonero. Porque todas esas pequeñas cosas forman parte de vos y hacen que seas mi niño hermoso.
+
+Amo nuestros momentos de compañía, nuestras conversaciones, nuestras risas, nuestras locuras y esa conexión tan especial que tenemos.
+
+No necesito que seas perfecto. Me encanta que seas vos.
+
+Quiero acompañarte en tus días buenos y también en aquellos en los que necesites un abrazo, paciencia o simplemente alguien que te escuche.
+
+Gracias por estos dos años y tantos meses de historia. Gracias por cada recuerdo y por cada momento que me regalaste.
+
+Ojalá este nuevo año de vida te traiga muchísimas oportunidades, felicidad, sueños cumplidos y razones para sonreír.
+
+Nunca dudes de lo valioso que sos.
+
+Feliz cumpleaños, mi cielo.
+
+Te amo muchísimo, mi Angelusho. ♡
+
+Con todo mi amor.
+  </div>
+</section>
+
+<section>
+  <h2>Nuestros recuerdos ♡</h2>
+
+  <p>Estos espacios son para nuestras fotitos.</p>
+
+  <div class="gallery">
+    <div class="card">📸<p>Nuestro recuerdo 1</p></div>
+    <div class="card">📸<p>Nuestro recuerdo 2</p></div>
+    <div class="card">📸<p>Nuestro recuerdo 3</p></div>
+    <div class="card">📸<p>Nuestro recuerdo 4</p></div>
+  </div>
+
+  <p style="margin-top:20px;font-size:14px">
+    Después podés reemplazar estos espacios por fotos reales.
+  </p>
+</section>
+
+<section>
+  <h2>Nuestra banda sonora ♡</h2>
+
+  <div class="card">
+    <h3>KOKO — Omar Courtz</h3>
+    <p>Una canción de nuestra pequeña historia.</p>
+    <a href="https://www.youtube.com/results?search_query=KOKO+Omar+Courtz"
+       target="_blank">Escuchar canción ♡</a>
+  </div>
+
+  <div class="card">
+    <h3>Moscow Mule — Bad Bunny</h3>
+    <p>Otra canción para recordar.</p>
+    <a href="https://www.youtube.com/results?search_query=Moscow+Mule+Bad+Bunny"
+       target="_blank">Escuchar canción ♡</a>
+  </div>
+</section>
+
+<section>
+  <h2>100 razones por las que te amo</h2>
+
+  <div class="reasons" id="reasons"></div>
+</section>
+
+<section class="secret">
+  <h2>Unas pequeñas sorpresas ♡</h2>
+
+  <button onclick="showSecret(1)">
+    Abrime cuando me extrañes
+  </button>
+
+  <button onclick="showSecret(2)">
+    Cuando estemos peleados
+  </button>
+
+  <button onclick="showSecret(3)">
+    Un secreto para vos
+  </button>
+
+  <div class="card hidden" id="secretText"></div>
+</section>
+
+<section>
+  <h2>Una última cosita...</h2>
+
+  <p>Hay algo que quiero que descubras.</p>
+
+  <button onclick="document.getElementById('finalMessage').classList.remove('hidden')">
+    Descubrir mi sorpresa ♡
+  </button>
+
+  <div id="finalMessage" class="card hidden">
+    <h2>Si pudiera volver a elegir...</h2>
+
+    <p>
+      Volvería a encontrarte.
+      Volvería a elegir tus ojitos, tu sonrisa,
+      tus locuras, tus peleas y todos esos
+      momentos que hacen que seamos nosotros.
+
+      No quiero solamente compartir tus días lindos.
+      Quiero acompañarte también en los difíciles.
+
+      Felices 16, mi amor.
+
+      Nunca te olvides de lo muchísimo que valés
+      y de todo lo que significás para mí.
+
+      Te amo, mi niño hermoso. ♡
+    </p>
+  </div>
+</section>
+
+<footer>
+  <h2>Para siempre mi Angelusho ♡</h2>
+  <p>Hecho con muchísimo amor, solamente para vos.</p>
+  <p>14.01.2027 💙💜</p>
+</footer>
+
+<script>
+const reasons = [
+"Tu sonrisa.",
+"Tus ojitos.",
+"Tu personalidad.",
+"Tu manera de hacerme reír.",
+"Tu positividad.",
+"Tu forma de enfrentar las cosas.",
+"Tu lealtad.",
+"Tu lado romántico.",
+"Tu manera de acompañarme.",
+"Tu sentido del humor.",
+"Porque sos vos.",
+"Porque nunca perdés tu esencia.",
+"Porque me hacés sentir especial.",
+"Por nuestros momentos juntos.",
+"Por nuestras conversaciones.",
+"Por tus ocurrencias.",
+"Por tu forma de mirar.",
+"Por tu cariño.",
+"Por tu compañía.",
+"Por tu manera de ser.",
+"Porque sos mi niño hermoso.",
+"Porque sos mi cielo.",
+"Por cada abrazo.",
+"Por cada sonrisa compartida.",
+"Por nuestras locuras.",
+"Por nuestros recuerdos.",
+"Por tu sinceridad.",
+"Por tu valentía.",
+"Por tu forma de seguir adelante.",
+"Por tu corazón.",
+"Porque me importás muchísimo.",
+"Porque me encanta escucharte.",
+"Porque me gusta pasar tiempo con vos.",
+"Por tus mensajes.",
+"Por nuestras bromas.",
+"Por tu ternura.",
+"Por tu lado atrevido.",
+"Por tu lado gracioso.",
+"Por ser tan especial.",
+"Por cada pequeño detalle.",
+"Por nuestra conexión.",
+"Por nuestra confianza.",
+"Por cómo compartimos momentos.",
+"Por tu forma de demostrar cariño.",
+"Porque admiro quién sos.",
+"Porque me hacés feliz.",
+"Por cada recuerdo nuevo.",
+"Por tu manera de pensar.",
+"Por tus sueños.",
+"Por tus ganas de salir adelante.",
+"Porque sos único.",
+"Por tu esencia.",
+"Por tu alegría.",
+"Por tu forma de hablar.",
+"Por tu compañía incluso en silencio.",
+"Por cada momento compartido.",
+"Por tu paciencia.",
+"Por tus ocurrencias inesperadas.",
+"Por nuestras reconciliaciones.",
+"Por nuestras historias.",
+"Por tu manera de querer.",
+"Por lo que aprendemos juntos.",
+"Por lo que construimos.",
+"Porque me encanta conocerte.",
+"Porque siempre hay algo nuevo de vos.",
+"Por tu mirada.",
+"Por tu energía.",
+"Por tus detalles.",
+"Por tus abrazos.",
+"Por tus besos.",
+"Por nuestras salidas.",
+"Por nuestro primer año.",
+"Por mi cumpleaños de 16.",
+"Por todo lo que vivimos.",
+"Por todo lo que nos falta vivir.",
+"Por tu manera de afrontar los problemas.",
+"Por tu fortaleza.",
+"Por tu autenticidad.",
+"Por ser tan gracioso.",
+"Por ser tan romántico.",
+"Por ser mi Angelusho.",
+"Porque me encanta tu nombre.",
+"Porque me encanta tu sonrisa.",
+"Porque sos importante para mí.",
+"Porque me gusta cuidarte.",
+"Porque me gusta verte feliz.",
+"Porque quiero verte cumplir tus sueños.",
+"Por cada día compartido.",
+"Por cada pequeña aventura.",
+"Por nuestra historia.",
+"Por nuestra complicidad.",
+"Por nuestra confianza.",
+"Por tu manera de ser.",
+"Por ser mi persona favorita.",
+"Por cada momento de compañía.",
+"Por todo lo que sos.",
+"Por todo lo que representás.",
+"Y porque, simplemente, te amo."
+];
+
+const container = document.getElementById("reasons");
+
+reasons.forEach((reason,index) => {
+  const item = document.createElement("div");
+  item.className = "reason";
+  item.innerHTML = `<strong>${index+1}.</strong> ${reason} ♡`;
+  container.appendChild(item);
+});
+
+function showSecret(number) {
+  const messages = {
+    1: "Aunque no esté al lado tuyo en este momento, quiero que recuerdes que te amo muchísimo y que siempre hay un lugarcito para vos en mi corazón. ♡",
+
+    2: "Incluso cuando nos peleamos, seguís siendo alguien muy importante para mí. Siempre quiero que podamos escucharnos, entendernos y tratarnos con amor.",
+
+    3: "Mi secreto es que, aunque a veces no encuentre las palabras para explicarlo, sos muchísimo más especial de lo que imaginás. ♡"
+  };
+
+  const box = document.getElementById("secretText");
+  box.textContent = messages[number];
+  box.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
