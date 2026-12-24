@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para mi Angelusho ♡</title>
+<title>Una Navidad para mi Angelusho ♡</title>
 
 <style>
+:root {
+  --pine: #174b39;
+  --berry: #a9353c;
+  --gold: #f2d18a;
+  --cream: #fffaf0;
+  --ink: #35473d;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -14,14 +22,17 @@
 
 body {
   font-family: Georgia, serif;
-  background: #f3f1ff;
-  color: #444365;
+  background: #f7f3e8;
+  color: var(--ink);
   overflow-x: hidden;
 }
 
 header {
   min-height: 100vh;
-  background: linear-gradient(145deg,#dce8ff,#e9dcff,#f8edff);
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff26 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 35%, #ffffff26 0 2px, transparent 3px),
+    linear-gradient(145deg, #103d31, #286348 58%, #9a3039);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -29,18 +40,93 @@ header {
   text-align: center;
   padding: 30px;
   position: relative;
+  overflow: hidden;
 }
 
+header > p,
+header > h1,
+header > button {
+  position: relative;
+  z-index: 2;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, #b5373e 0 18px, var(--gold) 18px 36px, #276347 36px 54px);
+  box-shadow: 0 2px 12px #0004;
+}
+
+.snowflake {
+  position: absolute;
+  color: #fff9e8;
+  z-index: 0;
+  opacity: .8;
+  pointer-events: none;
+  animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+  from { transform: translateY(-12vh) rotate(0); }
+  to { transform: translateY(110vh) rotate(180deg); }
+}
+
+.christmas-lights {
+  position: absolute;
+  top: 24px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.christmas-lights::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  border-top: 2px solid #f2d18a;
+  border-radius: 50%;
+}
+
+.christmas-lights span {
+  position: relative;
+  width: 12px;
+  height: 16px;
+  border-radius: 50% 50% 45% 45%;
+  background: #e64b50;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.christmas-lights span:nth-child(3n + 2) { background: #f2d18a; }
+.christmas-lights span:nth-child(3n) { background: #80c78b; }
+
 h1 {
-  font-size: clamp(38px,8vw,68px);
-  color: #7772b9;
+  font-size: clamp(34px,8vw,68px);
+  color: var(--cream);
+  text-shadow: 0 3px 18px #f2d18a66;
   margin: 20px 0;
 }
 
 h2 {
-  color: #7772b9;
+  color: var(--pine);
   margin-bottom: 20px;
   font-size: 29px;
+}
+
+section > h2::after {
+  content: "✦  ♡  ✦";
+  display: block;
+  margin-top: 10px;
+  color: var(--berry);
+  font-size: 14px;
+  letter-spacing: 5px;
 }
 
 p {
@@ -50,12 +136,18 @@ p {
 
 .subtitle {
   max-width: 550px;
-  color: #77718e;
+  color: var(--cream);
+}
+
+header > p:not(.subtitle) {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: .14em;
 }
 
 button {
   border: none;
-  background: #aaa4df;
+  background: var(--berry);
   color: white;
   padding: 15px 25px;
   border-radius: 30px;
@@ -66,8 +158,20 @@ button {
 }
 
 button:hover {
-  background: #8880c8;
+  background: #862931;
   transform: scale(1.05);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+a {
+  color: var(--berry);
+  text-decoration-color: #d7ad72;
+  text-underline-offset: 4px;
 }
 
 section {
@@ -76,12 +180,13 @@ section {
 }
 
 .card {
-  background: rgba(255,255,255,.8);
+  background: rgba(255, 250, 240, .94);
+  border: 1px solid #e8d8b7;
   border-radius: 22px;
   padding: 30px;
   max-width: 750px;
   margin: 25px auto;
-  box-shadow: 0 8px 30px #b6b0d333;
+  box-shadow: 0 8px 30px #174b3922;
 }
 
 .letter {
@@ -98,8 +203,8 @@ section {
 .memory {
   padding: 20px;
   margin: 15px 0;
-  background: white;
-  border-left: 4px solid #aaa4df;
+  background: var(--cream);
+  border-left: 4px solid var(--berry);
   border-radius: 10px;
 }
 
@@ -112,9 +217,16 @@ section {
 }
 
 .reason {
-  background: white;
+  background: var(--cream);
   padding: 17px;
   border-radius: 15px;
+  box-shadow: 0 4px 14px #174b3910;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.reason:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #174b3920;
 }
 
 .gallery {
@@ -130,14 +242,23 @@ section {
   width: 100%;
   height: auto;
   border-radius: 15px;
+  border: 3px solid var(--cream);
+  box-shadow: 0 6px 18px #174b3926;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.gallery img:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px #174b3933;
 }
 
 .secret {
-  background: #e9e5ff;
+  background: linear-gradient(135deg, #eee2ce, #f5ead9);
+  border-block: 1px solid #e5d4b8;
 }
 
 .capsule-countdown {
-  color: #7772b9;
+  color: var(--berry);
   font-size: clamp(22px, 5vw, 32px);
   font-weight: bold;
   margin-top: 20px;
@@ -145,15 +266,22 @@ section {
 
 footer {
   padding: 55px 20px;
-  background: #dcd9f7;
+  background: var(--pine);
+  color: var(--cream);
   text-align: center;
+}
+
+footer h2 {
+  color: var(--gold);
 }
 
 .stars {
   position: absolute;
   color: white;
+  z-index: 0;
   animation: float 4s infinite ease-in-out;
   pointer-events: none;
+  text-shadow: 0 0 12px #fff4c4;
 }
 
 @keyframes float {
@@ -174,27 +302,43 @@ footer {
   from {opacity: 0; transform: translateY(20px);}
   to {opacity: 1; transform: translateY(0);}
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <span class="stars" style="top:15%;left:15%">✧</span>
-  <span class="stars" style="top:25%;right:15%">♡</span>
-  <span class="stars" style="bottom:20%;left:20%">✦</span>
+  <div class="christmas-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <span class="stars" style="top:15%;left:15%" aria-hidden="true">✧</span>
+  <span class="stars" style="top:25%;right:15%" aria-hidden="true">♡</span>
+  <span class="stars" style="bottom:20%;left:20%" aria-hidden="true">✦</span>
+  <span class="snowflake" style="left:8%;animation-delay:-5s" aria-hidden="true">❄</span>
+  <span class="snowflake" style="left:48%;animation-delay:-2s" aria-hidden="true">❅</span>
+  <span class="snowflake" style="left:62%;animation-delay:-7s" aria-hidden="true">❄</span>
 
-  <p>14 · 01 · 2027</p>
-  <h1>Feliz Navidad</h1>
+  <p>Navidad · 2026</p>
+  <h1>Feliz Navidad,<br>mi amor ♡</h1>
 
   <p class="subtitle">
     Para Ángel, mi cielo, mi niño hermoso,
-    mi Angelusho. Hoy este pequeño universo
-    existe solamente para vos.
+    mi Angelusho. Preparé este rinconcito navideño
+    para celebrar todo el amor que compartimos.
   </p>
 
   <button onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
-    Abrí tu regalo ♡
+    Abrí tu regalo de Navidad ♡
   </button>
 </header>
 
@@ -222,7 +366,7 @@ footer {
     </div>
 
     <div class="memory">
-      <h3>♡ Mi cumpleaños de 16</h3>
+      <h3>♡ Una salida especial juntos</h3>
       <p>Una salida que siempre voy a guardar en mi corazón.</p>
     </div>
 
@@ -234,12 +378,12 @@ footer {
 </section>
 
 <section>
-  <h2>Una carta para mi niño hermoso</h2>
+  <h2>Una carta de Navidad para mi niño hermoso</h2>
 
   <div class="card letter">
 Mi amor:
 
-Hoy cumplís 16 años y no sabés lo feliz que me hace poder compartir otro cumpleaños con vos.
+Esta Navidad quería regalarte algo hecho con todo mi amor y recordarte lo especial que sos para mí.
 
 Quiero que sepas lo muchísimo que te amo y lo importante que sos para mí.
 
@@ -255,13 +399,11 @@ No necesito que seas perfecto. Me encanta que seas vos.
 
 Quiero acompañarte en tus días buenos y también en aquellos en los que necesites un abrazo, paciencia o simplemente alguien que te escuche.
 
-Gracias por estos dos años y tantos meses de historia. Gracias por cada recuerdo y por cada momento que me regalaste.
-
-Ojalá este nuevo año de vida te traiga muchísimas oportunidades, felicidad, sueños cumplidos y razones para sonreír.
+Gracias por cada recuerdo, cada risa y cada momento lindo que compartimos. Mi deseo para esta Navidad es que nunca te falten motivos para sonreír, sueños que te ilusionen y mucho amor alrededor.
 
 Nunca dudes de lo valioso que sos.
 
-Feliz cumpleaños, mi cielo.
+Feliz Navidad, mi cielo.
 
 Te amo muchísimo, mi Angelusho. ♡
 
@@ -302,16 +444,16 @@ Con todo mi amor.
 </section>
 
 <section>
-  <h2>100 razones por las que te amo</h2>
+  <h2>100 razones por las que te amo esta Navidad</h2>
 
   <div class="reasons" id="reasons"></div>
 </section>
 
 <section class="secret">
-  <h2>Nuestra cápsula del tiempo ♡</h2>
+  <h2>Nuestra cápsula navideña ♡</h2>
 
-  <p>Se va a abrir sola en tu cumpleaños: 14 de enero de 2027.</p>
-  <p class="capsule-countdown" id="capsuleCountdown" role="timer" aria-label="Cuenta regresiva hasta tu cumpleaños"></p>
+  <p>Se va a abrir sola en Navidad: 25 de diciembre de 2026.</p>
+  <p class="capsule-countdown" id="capsuleCountdown" role="timer" aria-label="Cuenta regresiva hasta Navidad"></p>
 
   <div class="card hidden" id="capsuleLetter" aria-live="polite">
     <h3>Una carta para nosotros ♡</h3>
@@ -320,7 +462,7 @@ Con todo mi amor.
 </section>
 
 <section class="secret">
-  <h2>Unas pequeñas sorpresas ♡</h2>
+  <h2>Unos regalitos para vos ♡</h2>
 
   <button onclick="showSecret(1)">
     Abrime cuando me extrañes
@@ -331,14 +473,14 @@ Con todo mi amor.
   </button>
 
   <button onclick="showSecret(3)">
-    Un secreto para vos
+    Un deseo navideño para vos
   </button>
 
   <div class="card hidden" id="secretText"></div>
 </section>
 
 <section>
-  <h2>Una última cosita...</h2>
+  <h2>Una última sorpresa navideña...</h2>
 
   <p>Hay algo que quiero que descubras.</p>
 
@@ -358,7 +500,7 @@ Con todo mi amor.
       No quiero solamente compartir tus días lindos.
       Quiero acompañarte también en los difíciles.
 
-      Felices 16, mi amor.
+      Feliz Navidad, mi amor.
 
       Nunca te olvides de lo muchísimo que valés
       y de todo lo que significás para mí.
@@ -369,9 +511,9 @@ Con todo mi amor.
 </section>
 
 <footer>
-  <h2>Para siempre mi Angelusho ♡</h2>
+  <h2>Una Navidad más eligiéndote ♡</h2>
   <p>Hecho con muchísimo amor, solamente para vos.</p>
-  <p>14.01.2027 💙💜</p>
+  <p>Navidad 2026 · Te amo 🎄</p>
 </footer>
 
 <script>
@@ -442,7 +584,7 @@ const reasons = [
 "Los recuerdos que ya tenemos para contar.",
 "El comienzo de nuestra historia, que todavía me emociona.",
 "Nuestro primer año y todo lo lindo que aprendimos en él.",
-"La salida de mi cumpleaños de 16 que guardo con tanto cariño.",
+"La salida especial que guardo con tanto cariño.",
 "Las canciones que ya forman parte de nuestra historia.",
 "Lo que aprendimos juntos en estos dos años y tantos meses.",
 "La forma en que seguimos creciendo sin dejar de elegirnos.",
@@ -487,7 +629,7 @@ reasons.forEach((reason,index) => {
   container.appendChild(item);
 });
 
-const capsuleDate = new Date(2027, 0, 14);
+const capsuleDate = new Date(2026, 11, 25);
 const capsuleCountdown = document.getElementById("capsuleCountdown");
 const capsuleLetter = document.getElementById("capsuleLetter");
 let capsuleTimer = null;
@@ -496,7 +638,7 @@ function updateCapsuleCountdown() {
   const remaining = capsuleDate.getTime() - Date.now();
 
   if (remaining <= 0) {
-    capsuleCountdown.textContent = "¡Llegó tu cumpleaños! La cápsula se abrió sola ♡";
+    capsuleCountdown.textContent = "¡Llegó la Navidad! La cápsula se abrió sola ♡";
     capsuleLetter.classList.remove("hidden");
     if (capsuleTimer !== null) {
       clearInterval(capsuleTimer);
@@ -524,7 +666,7 @@ function showSecret(number) {
 
     2: "Incluso cuando nos peleamos, seguís siendo alguien muy importante para mí. Siempre quiero que podamos escucharnos, entendernos y tratarnos con amor.",
 
-    3: "Mi secreto es que, aunque a veces no encuentre las palabras para explicarlo, sos muchísimo más especial de lo que imaginás. ♡"
+    3: "Mi deseo de Navidad es que nunca te olvides de lo muchísimo que te amo y de lo especial que sos para mí. ♡"
   };
 
   const box = document.getElementById("secretText");
