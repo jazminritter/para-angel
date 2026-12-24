@@ -3,7 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Una Navidad para mi Angelusho ♡</title>
+<title>A+ mi pequeño regalo ♡ | Para mi Angelusho</title>
+<meta name="description" content="Un pequeño regalo navideño para Ángel: recuerdos, una playlist y cartitas para llenar con deseos, sentimientos y fotos.">
+<link rel="canonical" href="https://jazminritter.github.io/para-angel/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Un regalo para mi Angelusho">
+<meta property="og:title" content="A+ mi pequeño regalo ♡">
+<meta property="og:description" content="Un rinconcito navideño lleno de amor, recuerdos, música y cartitas para vos.">
+<meta property="og:url" content="https://jazminritter.github.io/para-angel/">
+<meta property="og:image" content="https://jazminritter.github.io/para-angel/assets/share-card.png">
+<meta property="og:image:secure_url" content="https://jazminritter.github.io/para-angel/assets/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un pequeño regalo de Navidad con un arbolito iluminado y un mensaje para Ángel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A+ mi pequeño regalo ♡">
+<meta name="twitter:description" content="Un rinconcito navideño lleno de amor, recuerdos, música y cartitas para vos.">
+<meta name="twitter:image" content="https://jazminritter.github.io/para-angel/assets/share-card.png">
 
 <style>
 :root {
@@ -46,7 +64,9 @@ header {
 
 header > p,
 header > h1,
-header > button {
+header > .hero-actions,
+header > .share-status,
+header > .share-fallback {
   position: relative;
   z-index: 2;
 }
@@ -290,6 +310,51 @@ button:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 4px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hero-actions button {
+  margin-top: 25px;
+}
+
+.hero-share-button {
+  border: 1px solid #d3ddc6a6;
+  background: #ffffff14;
+  color: var(--cream);
+  backdrop-filter: blur(8px);
+}
+
+.hero-share-button:hover {
+  background: #ffffff28;
+}
+
+.share-status {
+  min-height: 1.5em;
+  color: var(--cream);
+  font-size: 14px;
+}
+
+.share-fallback {
+  width: min(100%, 430px);
+  color: var(--cream);
+  font-size: 14px;
+}
+
+.share-fallback input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #d3ddc6a6;
+  border-radius: 12px;
+  background: #102720cc;
+  color: var(--cream);
+  font: 14px Arial, sans-serif;
 }
 
 a {
@@ -841,9 +906,19 @@ footer h2 {
     para celebrar todo el amor que compartimos.
   </p>
 
-  <button onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
-    Abrí tu regalo de Navidad ♡
-  </button>
+  <div class="hero-actions">
+    <button onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
+      Abrí tu regalo de Navidad ♡
+    </button>
+    <button type="button" class="hero-share-button" id="shareGift">
+      Compartir mi pequeño regalo ♡
+    </button>
+  </div>
+  <p class="share-status" id="shareStatus" aria-live="polite"></p>
+  <div class="share-fallback hidden" id="shareFallback">
+    <label for="shareUrl">Copiá este enlace para compartirlo</label>
+    <input id="shareUrl" type="url" readonly value="https://jazminritter.github.io/para-angel/">
+  </div>
 </header>
 
 <section id="historia">
@@ -942,12 +1017,12 @@ Con todo mi amor.
 </section>
 
 <section class="advent-section" id="cartas-navidenas">
-  <h2>Nueve cartitas para vos ♡</h2>
-  <p class="advent-intro">Del 24 de diciembre al 1 de enero: elegí una estrella para escribir un deseo, un recuerdo, algo que sentís o cualquier cosa que quieras guardar.</p>
+  <h2>Ocho cartitas para vos ♡</h2>
+  <p class="advent-intro">Del 25 de diciembre al 1 de enero: elegí una estrella para escribir un deseo, un recuerdo, algo que sentís o cualquier cosa que quieras guardar.</p>
 
   <div class="advent-layout">
     <div class="advent-tree-card">
-      <div class="advent-tree" id="adventTree" aria-label="Arbolito con nueve estrellas, una por cada día">
+      <div class="advent-tree" id="adventTree" aria-label="Arbolito con ocho estrellas, una por cada día">
         <svg class="advent-tree-art" viewBox="0 0 400 500" aria-hidden="true">
           <defs>
             <linearGradient id="adventPine" x1="0" x2="1" y1="0" y2="1">
@@ -1230,19 +1305,52 @@ function updateRelationshipCounter() {
 updateRelationshipCounter();
 setInterval(updateRelationshipCounter, 1000);
 
+const shareUrl = document.getElementById("shareUrl");
+const shareStatus = document.getElementById("shareStatus");
+const shareLink = document.querySelector('link[rel="canonical"]').href;
+
+document.getElementById("shareGift").addEventListener("click", async () => {
+  const shareData = {
+    title: "A+ mi pequeño regalo ♡",
+    text: "Te preparé un pequeño regalo de Navidad lleno de amor ♡",
+    url: shareLink
+  };
+
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share(shareData);
+      shareStatus.textContent = "Listo para compartir ♡";
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      shareStatus.textContent = "No se pudo abrir el menú para compartir. Podés copiar el enlace.";
+    }
+  }
+
+  try {
+    if (!navigator.clipboard || !window.isSecureContext) throw new Error("Copiado no disponible");
+    await navigator.clipboard.writeText(shareLink);
+    shareStatus.textContent = "Enlace copiado. Compartilo con el nombre “A+ mi pequeño regalo ♡”.";
+  } catch (error) {
+    document.getElementById("shareFallback").classList.remove("hidden");
+    shareUrl.focus();
+    shareUrl.select();
+    shareStatus.textContent = "Copiá el enlace que aparece acá para compartir mi pequeño regalo ♡";
+  }
+});
+
 const adventStorageKey = "paraAngelAdvent2026";
-const adventStartDate = new Date(2026, 11, 24);
+const adventStartDate = new Date(2026, 11, 25);
 const adventCategoryNames = ["deseo", "sentimiento", "interés", "recuerdo", "mensaje", "otra cosa"];
 const adventStarPositions = [
   { left: "50%", top: "12%" },
-  { left: "38%", top: "24%" },
-  { left: "63%", top: "32%" },
-  { left: "31%", top: "41%" },
-  { left: "69%", top: "49%" },
-  { left: "36%", top: "59%" },
-  { left: "64%", top: "67%" },
-  { left: "43%", top: "76%" },
-  { left: "56%", top: "84%" }
+  { left: "36%", top: "26%" },
+  { left: "65%", top: "38%" },
+  { left: "31%", top: "49%" },
+  { left: "69%", top: "59%" },
+  { left: "36%", top: "70%" },
+  { left: "64%", top: "78%" },
+  { left: "50%", top: "86%" }
 ];
 const adventPanel = document.getElementById("adventPanel");
 const adventStars = document.getElementById("adventStars");
@@ -1250,7 +1358,7 @@ const adventTransferStatus = document.getElementById("adventTransferStatus");
 const postcardMessage = document.getElementById("postcardMessage");
 const postcardStatus = document.getElementById("postcardStatus");
 let adventState = {
-  letters: Array.from({ length: 9 }, () => ({
+  letters: Array.from({ length: 8 }, () => ({
     category: "deseo",
     title: "",
     message: "",
@@ -1260,8 +1368,8 @@ let adventState = {
 };
 
 function validateAdventState(value) {
-  if (!value || !Array.isArray(value.letters) || value.letters.length !== 9) {
-    throw new Error("El archivo no tiene las nueve cartitas esperadas.");
+  if (!value || !Array.isArray(value.letters) || value.letters.length !== 8) {
+    throw new Error("El archivo no tiene las ocho cartitas esperadas.");
   }
 
   const letters = value.letters.map(letter => {
