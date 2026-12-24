@@ -314,8 +314,8 @@ a:focus-visible {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   gap: 12px;
 }
 
@@ -323,38 +323,12 @@ a:focus-visible {
   margin-top: 25px;
 }
 
-.hero-share-button {
-  border: 1px solid #d3ddc6a6;
-  background: #ffffff14;
-  color: var(--cream);
-  backdrop-filter: blur(8px);
-}
-
-.hero-share-button:hover {
-  background: #ffffff28;
-}
-
-.share-status {
-  min-height: 1.5em;
-  color: var(--cream);
-  font-size: 14px;
-}
-
-.share-fallback {
+.gift-link {
   width: min(100%, 430px);
   color: var(--cream);
-  font-size: 14px;
-}
-
-.share-fallback input {
-  width: 100%;
-  margin-top: 8px;
-  padding: 10px 12px;
-  border: 1px solid #d3ddc6a6;
-  border-radius: 12px;
-  background: #102720cc;
-  color: var(--cream);
   font: 14px Arial, sans-serif;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 5px #102720;
 }
 
 a {
@@ -910,14 +884,7 @@ footer h2 {
     <button onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
       Abrí tu regalo de Navidad ♡
     </button>
-    <button type="button" class="hero-share-button" id="shareGift">
-      Compartir mi pequeño regalo ♡
-    </button>
-  </div>
-  <p class="share-status" id="shareStatus" aria-live="polite"></p>
-  <div class="share-fallback hidden" id="shareFallback">
-    <label for="shareUrl">Copiá este enlace para compartirlo</label>
-    <input id="shareUrl" type="url" readonly value="https://jazminritter.github.io/para-angel/">
+    <a class="gift-link" href="https://jazminritter.github.io/para-angel/">https://jazminritter.github.io/para-angel/</a>
   </div>
 </header>
 
@@ -1304,40 +1271,6 @@ function updateRelationshipCounter() {
 
 updateRelationshipCounter();
 setInterval(updateRelationshipCounter, 1000);
-
-const shareUrl = document.getElementById("shareUrl");
-const shareStatus = document.getElementById("shareStatus");
-const shareLink = document.querySelector('link[rel="canonical"]').href;
-
-document.getElementById("shareGift").addEventListener("click", async () => {
-  const shareData = {
-    title: "A+ mi pequeño regalo ♡",
-    text: "Te preparé un pequeño regalo de Navidad lleno de amor ♡",
-    url: shareLink
-  };
-
-  if (typeof navigator.share === "function") {
-    try {
-      await navigator.share(shareData);
-      shareStatus.textContent = "Listo para compartir ♡";
-      return;
-    } catch (error) {
-      if (error.name === "AbortError") return;
-      shareStatus.textContent = "No se pudo abrir el menú para compartir. Podés copiar el enlace.";
-    }
-  }
-
-  try {
-    if (!navigator.clipboard || !window.isSecureContext) throw new Error("Copiado no disponible");
-    await navigator.clipboard.writeText(shareLink);
-    shareStatus.textContent = "Enlace copiado. Compartilo con el nombre “A+ mi pequeño regalo ♡”.";
-  } catch (error) {
-    document.getElementById("shareFallback").classList.remove("hidden");
-    shareUrl.focus();
-    shareUrl.select();
-    shareStatus.textContent = "Copiá el enlace que aparece acá para compartir mi pequeño regalo ♡";
-  }
-});
 
 const adventStorageKey = "paraAngelAdvent2026";
 const adventStartDate = new Date(2026, 11, 25);
