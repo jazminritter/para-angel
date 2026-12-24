@@ -264,6 +264,13 @@ section {
   margin-top: 20px;
 }
 
+.relationship-counter {
+  color: var(--berry);
+  font-size: clamp(18px, 4vw, 25px);
+  font-weight: bold;
+  margin-top: 12px;
+}
+
 footer {
   padding: 55px 20px;
   background: var(--pine);
@@ -346,12 +353,8 @@ footer h2 {
   <h2>Nuestra historia ♡</h2>
 
   <div class="card">
-    <p>
-      Dos años, tres meses y diez días de una historia
-      que significa muchísimo para mí.
-      Y todavía tengo tantas cosas lindas por vivir
-      a tu lado.
-    </p>
+    <p>Nuestra historia empezó el 11 de agosto de 2024.</p>
+    <p class="relationship-counter" id="relationshipCounter" role="timer" aria-label="Tiempo juntos desde el 11 de agosto de 2024" aria-live="off"></p>
   </div>
 
   <div class="timeline">
@@ -628,6 +631,56 @@ reasons.forEach((reason,index) => {
   item.innerHTML = `<strong>${index+1}.</strong> ${reason} ♡`;
   container.appendChild(item);
 });
+
+const relationshipStart = new Date(2024, 7, 11);
+const relationshipCounter = document.getElementById("relationshipCounter");
+
+function formatDurationUnit(value, singular, plural) {
+  return `${value} ${value === 1 ? singular : plural}`;
+}
+
+function updateRelationshipCounter() {
+  const now = new Date();
+  let years = now.getFullYear() - relationshipStart.getFullYear();
+  let yearAnniversary = new Date(relationshipStart);
+  yearAnniversary.setFullYear(relationshipStart.getFullYear() + years);
+
+  if (yearAnniversary > now) {
+    years--;
+    yearAnniversary = new Date(relationshipStart);
+    yearAnniversary.setFullYear(relationshipStart.getFullYear() + years);
+  }
+
+  let months = (now.getFullYear() - yearAnniversary.getFullYear()) * 12
+    + now.getMonth() - yearAnniversary.getMonth();
+  let monthAnniversary = new Date(yearAnniversary);
+  monthAnniversary.setMonth(yearAnniversary.getMonth() + months);
+
+  if (monthAnniversary > now) {
+    months--;
+    monthAnniversary = new Date(yearAnniversary);
+    monthAnniversary.setMonth(yearAnniversary.getMonth() + months);
+  }
+
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.floor(
+    (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+      - Date.UTC(monthAnniversary.getFullYear(), monthAnniversary.getMonth(), monthAnniversary.getDate()))
+      / 86400000
+  );
+  const parts = [];
+
+  if (years > 0) parts.push(formatDurationUnit(years, "año", "años"));
+  if (months > 0) parts.push(formatDurationUnit(months, "mes", "meses"));
+  parts.push(formatDurationUnit(days, "día", "días"));
+  parts.push(formatDurationUnit(now.getHours(), "hora", "horas"));
+  parts.push(formatDurationUnit(now.getMinutes(), "minuto", "minutos"));
+  parts.push(formatDurationUnit(now.getSeconds(), "segundo", "segundos"));
+  relationshipCounter.textContent = `Llevamos ${parts.join(", ")} juntos ♡`;
+}
+
+updateRelationshipCounter();
+setInterval(updateRelationshipCounter, 1000);
 
 const capsuleDate = new Date(2026, 11, 25);
 const capsuleCountdown = document.getElementById("capsuleCountdown");
