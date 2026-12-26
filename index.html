@@ -1042,7 +1042,8 @@ Con todo mi amor.
     <form class="postcard-form" id="postcardForm">
       <label for="postcardMessage">Escribí un mensaje, un deseo o algo que quieras recordar</label>
       <textarea id="postcardMessage" maxlength="1200" placeholder="Para mi Angelusho: deseo que esta Navidad nos deje muchos recuerdos lindos..."></textarea>
-      <p class="advent-status" id="postcardStatus" aria-live="polite">Se guarda automáticamente mientras escribís ♡</p>
+      <button type="button" id="savePostcard">Guardar postal ♡</button>
+      <p class="advent-status" id="postcardStatus" role="status" aria-live="polite" aria-atomic="true">Se guarda automáticamente mientras escribís ♡</p>
     </form>
   </div>
 </section>
@@ -1438,9 +1439,10 @@ function renderAdventLetter(index) {
     <div class="advent-photo-area"></div>
     <button type="button" class="advent-button-secondary advent-remove-photo">Quitar foto</button>
     <div class="advent-actions">
+      <button type="button" class="advent-save">Guardar carta ♡</button>
       <button type="button" class="advent-button-secondary advent-clear">Vaciar carta</button>
     </div>
-    <p class="advent-status" aria-live="polite">Se guarda automáticamente mientras escribís ♡</p>
+    <p class="advent-status" role="status" aria-live="polite" aria-atomic="true">Se guarda automáticamente mientras escribís ♡</p>
   `;
   adventPanel.appendChild(form);
 
@@ -1465,7 +1467,7 @@ function renderAdventLetter(index) {
         ? { category: category.value, title: title.value, message: message.value, photo }
         : savedLetter)
     };
-    saveAdventState(nextState, status);
+    return saveAdventState(nextState, status);
   }
 
   category.addEventListener("change", saveDraft);
@@ -1474,6 +1476,9 @@ function renderAdventLetter(index) {
     saveDraft();
   });
   message.addEventListener("input", saveDraft);
+  form.querySelector(".advent-save").addEventListener("click", () => {
+    if (saveDraft()) status.textContent = "Carta guardada en este navegador ♡";
+  });
 
   photoInput.addEventListener("change", async () => {
     status.textContent = "";
@@ -1600,6 +1605,12 @@ document.getElementById("postcardForm").addEventListener("submit", event => even
 postcardMessage.addEventListener("input", () => {
   const nextState = { ...adventState, postcard: postcardMessage.value };
   saveAdventState(nextState, postcardStatus);
+});
+document.getElementById("savePostcard").addEventListener("click", () => {
+  const nextState = { ...adventState, postcard: postcardMessage.value };
+  if (saveAdventState(nextState, postcardStatus)) {
+    postcardStatus.textContent = "Postal guardada en este navegador ♡";
+  }
 });
 
 function showSecret(number) {
