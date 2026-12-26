@@ -1026,7 +1026,7 @@ Con todo mi amor.
     </div>
   </div>
 
-  <p class="advent-note">Tus cartas quedan guardadas en este navegador. Para llevarlas a otro dispositivo, exportalas e importá el archivo allá.</p>
+  <p class="advent-note">Tus cartitas y la postal se guardan automáticamente en este navegador. Solo necesitás exportarlas si querés llevarlas a otro dispositivo.</p>
   <div class="advent-transfer">
     <button type="button" id="exportLetters">Exportar mis cartitas ♡</button>
     <label for="importLetters">Importar cartitas</label>
@@ -1042,8 +1042,7 @@ Con todo mi amor.
     <form class="postcard-form" id="postcardForm">
       <label for="postcardMessage">Escribí un mensaje, un deseo o algo que quieras recordar</label>
       <textarea id="postcardMessage" maxlength="1200" placeholder="Para mi Angelusho: deseo que esta Navidad nos deje muchos recuerdos lindos..."></textarea>
-      <button type="submit">Guardar mi postal ♡</button>
-      <p class="advent-status" id="postcardStatus" aria-live="polite"></p>
+      <p class="advent-status" id="postcardStatus" aria-live="polite">Se guarda automáticamente mientras escribís ♡</p>
     </form>
   </div>
 </section>
@@ -1415,6 +1414,7 @@ function renderAdventLetter(index) {
 
   const form = document.createElement("form");
   form.className = "advent-form";
+  form.addEventListener("submit", event => event.preventDefault());
   form.innerHTML = `
     <label for="adventCategory">¿Qué querés guardar?
       <select id="adventCategory">
@@ -1438,10 +1438,9 @@ function renderAdventLetter(index) {
     <div class="advent-photo-area"></div>
     <button type="button" class="advent-button-secondary advent-remove-photo">Quitar foto</button>
     <div class="advent-actions">
-      <button type="submit">Guardar carta ♡</button>
       <button type="button" class="advent-button-secondary advent-clear">Vaciar carta</button>
     </div>
-    <p class="advent-status" aria-live="polite"></p>
+    <p class="advent-status" aria-live="polite">Se guarda automáticamente mientras escribís ♡</p>
   `;
   adventPanel.appendChild(form);
 
@@ -1459,6 +1458,23 @@ function renderAdventLetter(index) {
   showAdventPhoto(photoArea, photo, title.value || `Foto de la carta del ${formatAdventDate(date)}`);
   removePhotoButton.classList.toggle("hidden", !photo);
 
+  function saveDraft() {
+    const nextState = {
+      ...adventState,
+      letters: adventState.letters.map((savedLetter, savedIndex) => savedIndex === index
+        ? { category: category.value, title: title.value, message: message.value, photo }
+        : savedLetter)
+    };
+    saveAdventState(nextState, status);
+  }
+
+  category.addEventListener("change", saveDraft);
+  title.addEventListener("input", () => {
+    showAdventPhoto(photoArea, photo, title.value || `Foto de la carta del ${formatAdventDate(date)}`);
+    saveDraft();
+  });
+  message.addEventListener("input", saveDraft);
+
   photoInput.addEventListener("change", async () => {
     status.textContent = "";
     const file = photoInput.files && photoInput.files[0];
@@ -1467,7 +1483,7 @@ function renderAdventLetter(index) {
       photo = await compressAdventPhoto(file);
       showAdventPhoto(photoArea, photo, title.value || `Foto de la carta del ${formatAdventDate(date)}`);
       removePhotoButton.classList.remove("hidden");
-      status.textContent = "Foto lista. Guardá la carta para conservarla ♡";
+      saveDraft();
     } catch (error) {
       status.textContent = error.message;
       photoInput.value = "";
@@ -1479,21 +1495,7 @@ function renderAdventLetter(index) {
     photoInput.value = "";
     showAdventPhoto(photoArea, photo, "");
     removePhotoButton.classList.add("hidden");
-    status.textContent = "Foto quitada. Guardá la carta para confirmar ♡";
-  });
-
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const nextState = {
-      ...adventState,
-      letters: adventState.letters.map((savedLetter, savedIndex) => savedIndex === index
-        ? { category: category.value, title: title.value.trim(), message: message.value.trim(), photo }
-        : savedLetter)
-    };
-    if (saveAdventState(nextState, status)) {
-      renderAdventLetter(index);
-      adventPanel.querySelector(".advent-status").textContent = "Guardado en este navegador ♡";
-    }
+    saveDraft();
   });
 
   form.querySelector(".advent-clear").addEventListener("click", () => {
@@ -1594,9 +1596,9 @@ document.getElementById("importLetters").addEventListener("change", event => {
 });
 
 postcardMessage.value = adventState.postcard;
-document.getElementById("postcardForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const nextState = { ...adventState, postcard: postcardMessage.value.trim() };
+document.getElementById("postcardForm").addEventListener("submit", event => event.preventDefault());
+postcardMessage.addEventListener("input", () => {
+  const nextState = { ...adventState, postcard: postcardMessage.value };
   saveAdventState(nextState, postcardStatus);
 });
 
